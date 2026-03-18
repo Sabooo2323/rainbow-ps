@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Organism</title>
+  <style>
+   * { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #09090e; overflow: hidden; font-family: 'Courier New', monospace; }
+canvas { display: block; }
+ 
+/* ── Button ── */
+#change-btn {
+  position: fixed;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 10px 26px;
+  border: 1px solid rgba(255,255,255,0.18);
+  border-radius: 30px;
+  background: rgba(255,255,255,0.06);
+  color: rgba(255,255,255,0.7);
+  font-family: 'Courier New', monospace;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  z-index: 10;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+  user-select: none;
+}
+#change-btn:hover, #change-btn.active {
+  background: rgba(255,255,255,0.13);
+  color: #fff;
+  border-color: rgba(255,255,255,0.4);
+}
+ 
+/* ── Overlay ── */
+#overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 15;
+}
+#overlay.open { display: block; }
+ 
+/* ── Panel ── */
+#panel {
+  display: none;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(480px, 90vw);
+  background: rgba(8, 8, 16, 0.93);
+  border: 1px solid rgba(255,255,255,0.13);
+  border-radius: 18px;
+  padding: 34px 38px 30px;
+  z-index: 20;
+  backdrop-filter: blur(20px);
+  color: rgba(255,255,255,0.78);
+  font-size: 13px;
+  line-height: 1.8;
+}
+#panel.open { display: block; }
+ 
+#panel h2 {
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.35);
+  margin-bottom: 22px;
+}
+ 
+#panel ul { list-style: none; }
+#panel ul li {
+  padding: 9px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+#panel ul li:last-child { border-bottom: none; }
+ 
+.dot {
+  flex-shrink: 0;
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  margin-top: 6px;
+}
+ 
+#panel strong { color: rgba(255,255,255,0.95); }
+ 
+#close-btn {
+  position: absolute;
+  top: 18px; right: 22px;
+  background: none;
+  border: none;
+  color: rgba(255,255,255,0.3);
+  font-size: 17px;
+  cursor: pointer;
+  transition: color 0.2s;
+  line-height: 1;
+}
+#close-btn:hover { color: #fff; }
+</style>
+</head>
+<body>
+ 
+<div id="overlay"></div>
+ 
+<div id="panel">
+  <button id="close-btn">&#x2715;</button>
+  <h2>&#9670; Changes from initial code</h2>
+  <ul>
+    <li>
+      <span class="dot" style="background:#ffb3c6"></span>
+      <span><strong>Pastel colour palette</strong> — I used atan2 to calculate the angle of every single point relative to the center of the screen. I then used that angle to set the Hue. This creates a perfect rainbow ring where the colors naturally flow into each other. To get that soft, airy look, I lowered the Saturation to 40–60% and the Brightness was raised to 88–100%. </span>
+    </li>
+    <li>
+      <span class="dot" style="background:#b3d9ff"></span>
+      <span><strong>Responsive design</strong> — I scrapped the 400x400 limit. I used windowWidth and windowHeight so the organism always centers itself perfectly, no matter what screen size you’re on. I styled the "What Changed" button and the info panel with backdrop-filter: blur(20px). </span>
+    </li>
+    <li>
+      <span class="dot" style="background:#e0c3fc"></span>
+      <span><strong>More particles</strong> — Particle count increased from 10 000 to 15 000 per frame for a denser, more detailed organism.</span>
+    </li>
+    <li>
+      <span class="dot" style="background:#a0f0e0"></span>
+      <span><strong>Faster animation</strong> — In the initial code, the time increment was PI / 20. I doubled that to PI / 10. Mathematically, this means every sin() and cos() wave in my script oscillates twice as fast, making the organism pulse and spin with much more "life."</span>
+    </li>
+  </ul>
+</div>
+
+<button id="change-btn">WHAT CHANGED</button>
+ 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
+<script src="ddsds.js"></script>
+<script>
+  const btn      = document.getElementById('change-btn');
+  const panel    = document.getElementById('panel');
+  const overlay  = document.getElementById('overlay');
+  const closeBtn = document.getElementById('close-btn');
+ 
+  function openPanel()  { panel.classList.add('open'); overlay.classList.add('open'); btn.classList.add('active'); }
+  function closePanel() { panel.classList.remove('open'); overlay.classList.remove('open'); btn.classList.remove('active'); }
+ 
+  btn.addEventListener('click', () => panel.classList.contains('open') ? closePanel() : openPanel());
+  closeBtn.addEventListener('click', closePanel);
+  overlay.addEventListener('click', closePanel);
+</script>
+</body>
+</html>
